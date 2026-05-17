@@ -4,7 +4,7 @@ This project is a learning workflow built around two focused AI agents: a **Code
 
 It is designed for learning something substantial, such as a new framework, backend development, a programming technique, or a larger project-based course. It is not meant for tiny scripts or quick one-off questions. The goal is to help you use AI in a disciplined way while still learning the material yourself.
 
-For the exact setup instructions and how to use the agents, read [`SETUP.md`](docs/SETUP.md). This README explains **why** the system exists and how it can help you learn better.
+**Quick Start:** Fill in `course-content.md` once, then update `progress.md` as you go. Use the Code Writer agent for writing code, the Code Reviewer for feedback after commits. See [`SETUP.md`](SETUP.md) for the full setup.
 
 ---
 
