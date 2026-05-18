@@ -20,7 +20,78 @@ your-project/
 
 ---
 
-## Step 1: Fill in `course-content.md`
+## The Learning Loop
+
+This is the core workflow the system is built around. Repeat this for every new topic in your course:
+
+```
+Learn new concept
+       ↓
+Apply it to your project
+(use the Code Writer to help you build faster)
+       ↓
+Run the Code Reviewer
+(it checks your code against what you are currently learning)
+       ↓
+Understand and fix any issues
+(repeat the review until the code is solid)
+       ↓
+Update progress.md → move to the next concept
+```
+
+The reviewer and fix cycle is an inner loop — you may go back and forth a few times before moving on. That is expected and intentional.
+
+---
+
+## Step 1: Set Up Git
+
+The Code Reviewer always uses git to see what has changed. If you are not familiar with git, here is everything you need.
+
+### Initialize a git repository
+
+Open a terminal in your project folder and run:
+
+```bash
+git init
+git add -A
+git commit -m "Initial commit"
+```
+
+This sets up version tracking for your project.
+
+### Committing your work
+
+Each time you finish applying a concept and want a review, commit first:
+
+```bash
+git add -A
+git commit -m "Brief description of what you added or changed"
+```
+
+Example commit messages:
+- `"Add user registration route"`
+- `"Implement database query for posts"`
+- `"Add form validation to login page"`
+
+You do not need to write perfect commit messages — the reviewer can generate them for you if you prefer. But committing before every review is required.
+
+### Checking what you have changed
+
+To see what files have changed since your last commit:
+
+```bash
+git status
+```
+
+To see the exact lines that changed:
+
+```bash
+git diff
+```
+
+---
+
+## Step 2: Fill in `course-content.md`
 
 Open `docs/course-content.md` and complete all sections. This file is **set once and never changed** — it represents the full scope of your course from start to finish.
 
@@ -30,7 +101,7 @@ The agents use it to know what you are expected to learn, what is out of scope, 
 
 ---
 
-## Step 2: Fill in `progress.md` (and keep it updated)
+## Step 3: Fill in `progress.md` (and keep it updated)
 
 Open `docs/progress.md` and fill in your starting state. **Update this file regularly** as you progress through the course — ideally after each study session or before asking for a review.
 
@@ -44,13 +115,26 @@ The reviewer uses this to calibrate feedback. If your progress is out of date, t
 
 ---
 
-## Step 3: Commit before every review
+## Step 4: Load the Right Skill File
 
-Each time you want a review, **commit your changes first**. The reviewer always runs git commands at the start of a session to inspect what has changed. It will not rely on pasted code as its primary source.
+Each agent has its own skill file. Load the correct one depending on which 
+agent you want to use in a given session.
 
-If you have uncommitted changes when the reviewer starts, it will ask whether it should commit them before proceeding.
+| Agent | Skill file to load |
+|---|---|
+| Code Writer | `docs/SKILL-writer.md` |
+| Code Reviewer | `docs/SKILL-reviewer.md` |
 
-Commit messages are generated automatically by the reviewer based on what was added and what is new in your progress file. You do not need to write them yourself.
+**How to load a skill file:**
+
+This depends on the AI tool or IDE you are using. Some tools let you attach 
+a file directly, others have a system prompt field, and some require you to 
+paste the contents at the start of the conversation. Check how your specific 
+tool handles context or instructions.
+
+Regardless of how you load it, the important rule is: always load the skill 
+file that matches the agent you want to use for that session, and use one 
+agent per conversation.
 
 ---
 
@@ -92,10 +176,23 @@ It records what was flagged in each review session, what you asked to have expla
 
 ## Quick Reference
 
-| I want to...                        | Use...        | Notes                                              |
-|-------------------------------------|---------------|----------------------------------------------------|
-| Write a specific piece of code      | Code Writer   | Be specific. Vague requests will prompt questions. |
-| Think through how to build something| Code Writer   | Not recommended often — see above.                 |
-| Get feedback on my code             | Code Reviewer | Commit first.                                      |
-| Track what I've learned             | `progress.md` | Update before each review session.                 |
-| See what was flagged before         | `AGENT-NOTES.md` | Read-only for you.                              |
+| I want to... | Use... | Notes |
+|---|---|---|
+| Write a specific piece of code | Code Writer | Be specific. Vague requests will prompt questions. |
+| Think through how to build something | Code Writer | Not recommended often — see above. |
+| Get feedback on my code | Code Reviewer | Commit first. |
+| Track what I've learned | `progress.md` | Update before each review session. |
+| See what was flagged before | `AGENT-NOTES.md` | Read-only for you. |
+
+---
+
+## Git Quick Reference
+
+| I want to... | Command |
+|---|---|
+| Start tracking a project | `git init` |
+| Stage all changes | `git add -A` |
+| Commit with a message | `git commit -m "your message"` |
+| See what has changed | `git status` |
+| See the exact lines changed | `git diff` |
+| See recent commits | `git log --oneline -10` |
